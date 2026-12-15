@@ -26,6 +26,9 @@ function getMetadata() {
   return ScanRuleMetadata.fromYaml(`
 id: 100004
 name: Content Security Policy Violations Reporting Enabled
+description: >
+  The site's Content Security Policy (CSP) policies report violations to a URL set with the report-uri directive.
+  Depending on the HTTP response header used, the policies are either enforced (blocking mode) or only reported (reporting mode).
 solution: >
   Site owner will be notified at each policies violations, so, start by analyzing if a real monitoring of the
   notifications is in place before to use fuzzing or to be more aggressive.
@@ -86,8 +89,8 @@ function scan(helper, msg, src) {
             headerName.toLowerCase(Locale.ROOT).indexOf("-report-only") == -1
               ? "BLOCKING"
               : "REPORTING";
-          var description =
-            "The current site CSP policies defined by HTTP response header '" +
+          var otherInfo =
+            "The CSP policies defined by HTTP response header '" +
             headerName +
             "' (behaving in " +
             cspWorkingMode +
@@ -96,7 +99,7 @@ function scan(helper, msg, src) {
             "'.";
           helper
             .newAlert()
-            .setDescription(description)
+            .setOtherInfo(otherInfo)
             .setParam("HTTP response header '" + headerName + "'")
             .setEvidence(headerValues[j])
             .setMessage(msg)
