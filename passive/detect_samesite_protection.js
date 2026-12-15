@@ -21,6 +21,8 @@ function getMetadata() {
   return ScanRuleMetadata.fromYaml(`
 id: 100005
 name: SameSite Cookie Attribute Protection Used
+description: >
+  The site uses the 'SameSite' cookie attribute protection on at least one cookie.
 solution: >
   CSRF possible vulnerabilities presents on the site will be mitigated depending on the browser used by the user
   (browser defines the support level for this cookie attribute).
@@ -63,15 +65,15 @@ function scan(helper, msg, src) {
             //Raise info alert
             var sameSiteAttrValue = parts[1].trim();
             var cookieName = cookieAttributes[0].split("=")[0].trim();
-            var description =
-              "The current site use the 'SameSite' cookie attribute protection on cookie named '" +
+            var otherInfo =
+              "The 'SameSite' cookie attribute protection is used on cookie named '" +
               cookieName +
               "', value is set to '" +
               sameSiteAttrValue +
               "' protection level.";
             helper
               .newAlert()
-              .setDescription(description)
+              .setOtherInfo(otherInfo)
               .setParam("Cookie named: '" + cookieName + "'")
               .setEvidence(sameSiteAttrValue)
               .setMessage(msg)

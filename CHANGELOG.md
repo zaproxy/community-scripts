@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Active and passive READMEs to include lastest JS script examples.
 - Reduce usage of fully qualified objects in loops or main methods to address potential classloader performance issues, in JavaScript scripts (Issue 9187).
 - httpsender/AlertOnHttpResponseCodeErrors.js and AlertOnUnexpectedContentTypes.js synced from zaproxy/docker (Issue 9273), renamed to PascalCase.
+- passive/detect_samesite_protection.js and detect_csp_notif_and_reportonly.js now use a static alert description, the details of each instance are in the Other Info field (Issue 8940).
 
 ### Fixed 
 - The following scripts were not being loaded as scan rules:
