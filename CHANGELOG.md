@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - active/SSTI.js
   - passive/Mutliple Security Header Check.js
 - Updated AlertOnHttpResponseCodeErrors.js to work with GraalVM JavaScript engine.
+- Find Hashes.js now uses a stricter Drupal hash pattern, avoiding false positives on binary content such as font files (Issue 460).
 
 ### Removed
 - Links to videos which no longer exist.
